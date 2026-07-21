@@ -76,6 +76,7 @@ impl LsHttpClient {
                 let result = client.register(protocol, ip, port, payload.into()).await?;
                 Ok(ResultWithPublicKey {
                     public_key: result.public_key,
+                    certificate_fingerprint: result.certificate_fingerprint,
                     body: result.body.into(),
                 })
             }
@@ -216,6 +217,18 @@ pub(super) fn verify_cert_from_res(
     Ok(public_key)
 }
 
+/// Returns the SHA-256 fingerprint of the certificate from the response.
+pub(super) fn certificate_fingerprint_from_res(response: &Response) -> anyhow::Result<String> {
+    let tls_info_ext = response
+        .extensions()
+        .get::<reqwest::tls::TlsInfo>()
+        .ok_or_else(|| anyhow::anyhow!("TLS info not found"))?;
+    let cert = tls_info_ext
+        .peer_certificate()
+        .ok_or_else(|| anyhow::anyhow!("Certificate not found"))?;
+    Ok(crypto::cert::fingerprint_from_cert_der(cert))
+}
+
 #[derive(Serialize, Deserialize)]
 struct ErrorResponse {
     message: String,
@@ -226,6 +239,10 @@ pub struct ResultWithPublicKey<T> {
     /// Encoded in PEM format.
     /// Only available in HTTPS mode.
     pub public_key: Option<String>,
+
+    /// SHA-256 fingerprint of the peer certificate.
+    /// Only available in HTTPS mode.
+    pub certificate_fingerprint: Option<String>,
 
     /// The response body.
     pub body: T,

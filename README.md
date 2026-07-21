@@ -26,6 +26,7 @@ LocalSend is a free, open-source app that allows you to securely share files and
 - [Screenshots](#screenshots)
 - [Download](#download)
 - [How It Works](#how-it-works)
+- [Agent Integration (MCP)](#agent-integration-mcp)
 - [Dependency Hierarchy](#dependency-hierarchy)
 - [Getting Started](#getting-started)
 - [Contributing](#contributing)
@@ -127,6 +128,10 @@ On v1.14.0 and earlier, the app starts hidden if `autostart` flag is set, and th
 LocalSend uses a secure communication protocol that allows devices to communicate with each other using a REST API. All data is sent securely over HTTPS, and the TLS/SSL certificate is generated on the fly on each device, ensuring maximum security.
 
 For more information on the LocalSend Protocol, see the [documentation](https://github.com/localsend/protocol).
+
+## Agent Integration (MCP)
+
+The experimental [LocalSend MCP mode](cli/README.md) lets agents discover, pair with, and securely exchange messages or files with LocalSend peers on another computer. It is enabled with `localsend_cli --mcp` and includes certificate-bound trust, allowed file roots, a durable inbox, and rich metadata for shared links.
 
 ## Dependency Hierarchy
 

@@ -11,5 +11,9 @@
 # FVM Version Cache
 .fvm/
 
+# Rust build output
+/app/rust/target/
+/cli/target/
+
 # macOS
 .DS_Store
